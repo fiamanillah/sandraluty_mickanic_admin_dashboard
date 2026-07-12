@@ -30,6 +30,7 @@ export const createPlanSchema = z.object({
 export const updatePlanSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters').optional(),
   description: z.string().optional(),
+  price: z.number().positive('Price must be greater than 0').optional(),
   is_active: z.boolean().optional(),
   
   // Features

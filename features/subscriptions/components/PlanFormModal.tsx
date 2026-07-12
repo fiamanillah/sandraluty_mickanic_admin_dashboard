@@ -75,6 +75,7 @@ export function PlanFormModal({ open, onClose, editingPlan }: PlanFormModalProps
     defaultValues: {
       name: '',
       description: '',
+      price: 0.0,
       free_profile: true,
       browse_and_search_listings: true,
       new_job_post_notification_delay: 30,
@@ -95,6 +96,7 @@ export function PlanFormModal({ open, onClose, editingPlan }: PlanFormModalProps
       updateForm.reset({
         name: editingPlan.name,
         description: editingPlan.description ?? '',
+        price: parseFloat(editingPlan.price.toString()),
         free_profile: editingPlan.free_profile,
         browse_and_search_listings: editingPlan.browse_and_search_listings,
         new_job_post_notification_delay: editingPlan.new_job_post_notification_delay,
@@ -167,7 +169,7 @@ export function PlanFormModal({ open, onClose, editingPlan }: PlanFormModalProps
           <DialogTitle>{isEditing ? 'Edit Subscription Plan' : 'Create Subscription Plan'}</DialogTitle>
           <DialogDescription>
             {isEditing
-              ? 'Modify subscription details. Note: Billing fields (price, interval, currency) cannot be modified after creation.'
+              ? 'Modify subscription details. Note: Changing the price will automatically register a new price instance on Stripe for future subscribers.'
               : 'Add a new subscription plan with feature parameters and price, automatically synced to Stripe.'}
           </DialogDescription>
         </DialogHeader>
@@ -436,6 +438,22 @@ export function PlanFormModal({ open, onClose, editingPlan }: PlanFormModalProps
                       <FormLabel>Plan Name <span className="text-destructive">*</span></FormLabel>
                       <FormControl>
                         <Input placeholder="e.g. Pro Monthly" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )} />
+
+                  <FormField control={updateForm.control} name="price" render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Plan Price ($) <span className="text-destructive">*</span></FormLabel>
+                      <FormControl>
+                        <Input
+                          type="number"
+                          step="0.01"
+                          placeholder="e.g. 19.99"
+                          {...field}
+                          onChange={(e) => field.onChange(parseFloat(e.target.value))}
+                        />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
