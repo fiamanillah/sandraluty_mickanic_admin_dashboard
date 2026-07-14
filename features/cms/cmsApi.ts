@@ -30,6 +30,15 @@ export const cmsApi = baseApi.injectEndpoints({
         { type: 'CMS', id: key },
       ],
     }),
+
+    uploadImage: builder.mutation<{ success: boolean; data: { url: string; objectName: string } }, FormData>({
+      query: (body) => ({
+        url: '/uploads/single',
+        method: 'POST',
+        body,
+        formData: true,
+      }),
+    }),
   }),
 });
 
@@ -37,4 +46,5 @@ export const {
   useGetAllCmsQuery,
   useGetCmsByKeyQuery,
   useUpdateCmsByKeyMutation,
+  useUploadImageMutation,
 } = cmsApi;

@@ -7,6 +7,7 @@ import {
   Settings,
   ShieldCheck,
   Crown,
+  Mail,
 } from 'lucide-react';
 
 export const navItems = [
@@ -44,6 +45,11 @@ export const navItems = [
     title: 'Reviews',
     href: '/reviews',
     icon: Star,
+  },
+  {
+    title: 'Inquiries',
+    href: '/inquiries',
+    icon: Mail,
   },
   {
     title: 'Settings',

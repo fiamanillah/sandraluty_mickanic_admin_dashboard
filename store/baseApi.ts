@@ -6,6 +6,6 @@ export const baseApi = createApi({
         baseUrl: process.env.NEXT_PUBLIC_API_URL,
         credentials: 'include',
     }),
-    tagTypes: ['Auth', 'User', 'Service', 'Dashboard', 'Homepage_Review', 'Job', 'Verification', 'SubscriptionPlan', 'UserSubscription', 'CMS'],
+    tagTypes: ['Auth', 'User', 'Service', 'Dashboard', 'Homepage_Review', 'Job', 'Verification', 'SubscriptionPlan', 'UserSubscription', 'CMS', 'Contact'],
     endpoints: () => ({}),
 });
